@@ -10,7 +10,7 @@ uart_init:
 
     .align 4
 uart_putc:
-    movi    a3, 0x60000000
+    movi    a3, 0x60000000  /* we re putting the base address of UART0 into a3 */
 .Ltx_wait:
     l32i    a4, a3, 0x1C
     extui   a4, a4, 16, 8
@@ -24,7 +24,7 @@ uart_puts:
     addi    sp, sp, -16     /* sp is another name for a1 which is the stack pointer
                                we are moving the pointer down by 16 bytes. We are
                                freeing up memory to use for this function  */
-                               
+
     s32i    a0, sp, 0       /* save the memory address of that new memory block */
     s32i    a12, sp, 4      /* save a12 just above that new memory block */
     mov     a12, a2         /* now we move the value of a2 into a12 */
